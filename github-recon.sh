@@ -1,18 +1,46 @@
 #!/usr/bin/env bash
+
+# Codeteile von HoodInformatik
+# URL: https://github.com/HoodSecurity/demos/blob/main/bash/github-recon.sh
+# Kopiert am: 02.05.2026
+
 # ============================================================================
+#
 # github-recon.sh – GitHub OSINT & Secrets Scanner
-# das gute ding wurde gevibe coded , erfüllt aber seinen zweck :P
 # Ziel: Eigene GitHub-Repos auf exponierte Daten prüfen
-# Nutzung: ./github-recon.sh <github-username> [--clone]
+#
+# Voraussetzungen:
+#   - curl, jq, git (Standard)
+#   - Optional: gitleaks, trufflehog (für Deep-Scans)
+#   - Optional: GITHUB_TOKEN env-var für höheres API-Rate-Limit
+#
+# ============================================================================
+#
+# Vorbereitung:
+# 1. GitHub Acces-Token erstellen
+#    Github-> Settings -> Developer Settings -> Personal access tokens -> Fine-grained tokens
+#    Generate new Token
+#    Repository access: All repositories
+#    Generate token
+#
+# 2. Gitleaks installieren
+#    VERSION=$(curl -s https://api.github.com/repos/gitleaks/gitleaks/releases/latest | grep tag_name | cut -d '"' -f 4)
+#    wget https://github.com/gitleaks/gitleaks/releases/download/${VERSION}/gitleaks_${VERSION:1}_linux_x64.tar.gz
+#    tar -xf gitleaks_${VERSION:1}_linux_x64.tar.gz
+#    sudo install gitleaks /usr/local/bin
+#
+# 3. Skript Vorbereitung
+#    export GITHUB_TOKEN=github_pat_......
+#    chmod +x github-recon.sh
+#
+# ============================================================================
+#
+#    Nutzung: ./github-recon.sh <github-username> [--clone]
 # 
 # Flags:
 #   --clone    Klont alle public Repos lokal und scannt Git-History
 #              (ohne Flag: nur API-basierte Analyse, kein Clone)
 # 
-# Voraussetzungen:
-#   - curl, jq, git (Standard)
-#   - Optional: gitleaks, trufflehog (für Deep-Scans)
-#   - Optional: GITHUB_TOKEN env-var für höheres API-Rate-Limit
 # ============================================================================
 
 set -euo pipefail
